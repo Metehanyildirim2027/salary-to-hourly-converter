@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary to Hourly & Daily Rate Converter | Free Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #061812 0%, #0b261d 100%);
+      color: #ecfdf5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      background: #0d2b21;
+      border: 1px solid #164e3b;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 430px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #a7f3d0;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #061812;
+      border: 1px solid #1e5c46;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #10b981;
+    }
+
+    .currency-select {
+      width: 90px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-calc {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #032218;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn-calc:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      background: #061812;
+      border: 1px solid #10b981;
+      border-radius: 16px;
+      padding: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-rate-label {
+      font-size: 12px;
+      color: #6ee7b7;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .main-rate-value {
+      font-size: 34px;
+      font-weight: 900;
+      color: #34d399;
+      margin: 4px 0 14px 0;
+    }
+
+    .main-rate-value span {
+      font-size: 15px;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-item {
+      background: #0d2b21;
+      border: 1px solid #164e3b;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-title {
+      font-size: 11px;
+      color: #a7f3d0;
+      opacity: 0.8;
+      margin-bottom: 3px;
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tier-badge {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: #133d2f;
+      color: #a7f3d0;
+      border: 1px solid #1e5c46;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:active {
+      background: #1a523f;
+    }
+  </style>
+  <!-- Reklam kodunu buraya, </head> etiketinden hemen önce yapıştır -->
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">Free Money Tool</div>
+    <h1>Salary to Hourly & Daily Rate Converter</h1>
+    <p class="subtitle">Find out what your time is actually worth per hour, day, and week.</p>
+
+    <div class="form-group">
+      <label for="salaryAmount">Salary Amount</label>
+      <div class="input-wrap">
+        <select id="currency" class="currency-select">
+          <option value="$">$ USD</option>
+          <option value="£">£ GBP</option>
+          <option value="€">€ EUR</option>
+        </select>
+        <input type="number" id="salaryAmount" placeholder="e.g. 65000" min="1" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="payPeriod">Pay Period</label>
+        <select id="payPeriod">
+          <option value="yearly">Yearly (Annual)</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="hoursPerWeek">Hours / Week</label>
+        <input type="number" id="hoursPerWeek" value="40" min="1" max="120" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="daysPerWeek">Working Days / Week</label>
+      <select id="daysPerWeek">
+        <option value="5" selected>5 Days (Standard)</option>
+        <option value="6">6 Days</option>
+        <option value="4">4 Days</option>
+        <option value="7">7 Days</option>
+      </select>
+    </div>
+
+    <button class="btn-calc" onclick="calculateRate()">Calculate My Rate</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="main-rate-label">Your True Hourly Rate</div>
+      <div class="main-rate-value" id="hourlyOut">$0.00 <span>/ hr</span></div>
+
+      <div class="breakdown">
+        <div class="stat-item">
+          <div class="stat-title">Daily Rate</div>
+          <div class="stat-num" id="dailyOut">$0.00</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-title">Weekly Rate</div>
+          <div class="stat-num" id="weeklyOut">$0.00</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-title">Monthly Equivalent</div>
+          <div class="stat-num" id="monthlyOut">$0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-title">Yearly Equivalent</div>
+          <div class="stat-num" id="yearlyOut">$0</div>
+        </div>
+      </div>
+
+      <div class="tier-badge" id="tierMessage">💵 Solid Earning Pace</div>
+      <button class="btn-copy" id="copyBtn" onclick="copyResult()">Copy Result to Share</button>
+    </div>
+  </div>
+
+  <script>
+    let lastSummary = "";
+
+    function formatMoney(num, symbol) {
+      return symbol + num.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatWhole(num, symbol) {
+      return symbol + Math.round(num).toLocaleString("en-US");
+    }
+
+    function calculateRate() {
+      const amount = parseFloat(document.getElementById("salaryAmount").value);
+      const currency = document.getElementById("currency").value;
+      const period = document.getElementById("payPeriod").value;
+      const hoursWeek = parseFloat(document.getElementById("hoursPerWeek").value);
+      const daysWeek = parseInt(document.getElementById("daysPerWeek").value, 10);
+
+      if (!amount || amount <= 0 || !hoursWeek || hoursWeek <= 0) {
+        alert("Please enter a valid salary and weekly hours.");
+        return;
+      }
+
+      const yearly = period === "yearly" ? amount : amount * 12;
+      const monthly = yearly / 12;
+      const weekly = yearly / 52;
+      const hourly = weekly / hoursWeek;
+      const daily = weekly / daysWeek;
+
+      document.getElementById("hourlyOut").innerHTML =
+        formatMoney(hourly, currency) + ' <span>/ hr</span>';
+      document.getElementById("dailyOut").textContent = formatMoney(daily, currency);
+      document.getElementById("weeklyOut").textContent = formatMoney(weekly, currency);
+      document.getElementById("monthlyOut").textContent = formatWhole(monthly, currency);
+      document.getElementById("yearlyOut").textContent = formatWhole(yearly, currency);
+
+      const tierEl = document.getElementById("tierMessage");
+      if (hourly >= 50) {
+        tierEl.textContent = "💎 High-Value Time Tier ($50+/hr equivalent)";
+      } else if (hourly >= 25) {
+        tierEl.textContent = "🚀 Strong Earning Rate ($25–$49/hr equivalent)";
+      } else if (hourly >= 15) {
+        tierEl.textContent = "📈 Steady Pace — Room to Scale";
+      } else {
+        tierEl.textContent = "⚡ Watch Your Hours — Time Is Valuable";
+      }
+
+      lastSummary =
+        `My Real Rate: ${formatMoney(hourly, currency)}/hr | ` +
+        `${formatMoney(daily, currency)}/day | ` +
+        `${formatMoney(weekly, currency)}/wk (${hoursWeek}h/wk)`;
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("copyBtn").textContent = "Copy Result to Share";
+    }
+
+    function copyResult() {
+      if (!lastSummary) return;
+      navigator.clipboard.writeText(lastSummary).then(() => {
+        document.getElementById("copyBtn").textContent = "Copied!";
+      });
+    }
+  </script>
+</body>
+</html>
